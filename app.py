@@ -67,7 +67,7 @@ def rental_days(from_date, to_date):
 
 def dates_overlap(start_a, end_a, start_b, end_b):
     """True if date range A overlaps date range B."""
-    return start_b <= start_a <= end_b
+    return start_a <= end_b and start_b <= end_a
 
 
 def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
@@ -130,6 +130,7 @@ def create_booking():
 
     from_date = parse_date(data["from_date"])
     to_date = parse_date(data["to_date"])
+    
     if to_date < from_date:
         return jsonify({"error": "End date cannot be before start date"}), 400
 
