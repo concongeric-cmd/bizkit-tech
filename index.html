@@ -52,7 +52,10 @@
       equipmentList.forEach(item => {
         const opt = document.createElement("option");
         opt.value = item.id;
-        opt.textContent = `${item.name} (PHP ${item.daily_rate}/day)`;
+        opt.disabled = item.status === "maintenance";
+        opt.textContent = item.status === "maintenance"
+          ? `${item.name} (maintenance)`
+          : `${item.name} (PHP ${item.daily_rate}/day)`;
         select.appendChild(opt);
       });
     }
