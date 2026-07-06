@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Equipment Rental</title>
+
   <style>
     body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
     h1 { font-size: 1.4rem; }
@@ -14,8 +15,11 @@
     .message { margin-top: 16px; padding: 10px; border-radius: 6px; }
     .ok { background: #e6f4ea; color: #1e7e34; }
     .err { background: #fdecea; color: #c0392b; }
-  </style>
+  </style> 
+
 </head>
+
+
 <body>
   <h1>Book Equipment</h1>
 
@@ -65,6 +69,7 @@
     }
 
     function updateTotal() {
+      
       const equipment = selectedEquipment();
       const from = document.getElementById("from").value;
       const to = document.getElementById("to").value;
